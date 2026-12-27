@@ -1,0 +1,58 @@
+/* WYSIwriter's styles. The editor adds them to the page by itself. Link this file instead where the page's security policy
+ * (Content-Security-Policy) does not allow inline styles.
+ *
+ * To change the look, set the --wysiwriter-... variables (each has its fallback here), or write your own rules for these
+ * classes after this file. The variables and classes in the documentation must keep working: https://wysiwriter.com/docs#look */
+.wysiwriter {
+  --wysiwriter-styles: loaded; /* tells the editor that these styles are in the page */
+  border: 1px solid var(--wysiwriter-border, #adb5bd); border-radius: var(--wysiwriter-radius, 8px); background: var(--wysiwriter-background, #fff); color: var(--wysiwriter-text, #212529); position: relative; }
+.wysiwriter:focus-within { border-color: var(--wysiwriter-focus, #1a6fd4); box-shadow: 0 0 0 1px var(--wysiwriter-focus, #1a6fd4); }
+.wysiwriter-tools { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 4px 6px; background: var(--wysiwriter-bar, #f8f9fa); border-bottom: 1px solid var(--wysiwriter-line, #dee2e6); border-radius: var(--wysiwriter-radius, 8px) var(--wysiwriter-radius, 8px) 0 0; }
+.wysiwriter-tools span { display: inline-flex; gap: 2px; }
+.wysiwriter-tools span:last-child { margin-inline-start: auto; }
+.wysiwriter-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 34px; height: 34px; padding: 0 7px; margin: 0; border: 0; border-radius: 5px; background: none; color: inherit; cursor: pointer; font: 14px/1 var(--wysiwriter-font, -apple-system, "Segoe UI", Roboto, sans-serif); }
+.wysiwriter-tools button:hover { background: var(--wysiwriter-hover, #e9ecef); }
+.wysiwriter-tools button:focus-visible { outline: 2px solid var(--wysiwriter-focus, #1a6fd4); }
+.wysiwriter-tools button[aria-pressed="true"] { background: var(--wysiwriter-pressed, #d6e4f7); }
+.wysiwriter-tools button:disabled { opacity: .35; cursor: default; background: none; }
+.wysiwriter-tools .wysiwriter-check { display: inline-grid; place-items: center; margin: 0; }
+.wysiwriter-tools .wysiwriter-check i { grid-area: 1 / 1; display: inline-flex; font-style: normal; }
+.wysiwriter-tools .wysiwriter-reminder, .wysiwriter-tools .wysiwriter-unchecked .wysiwriter-check i { visibility: hidden; color: var(--wysiwriter-reminder, #1a6fd4); }
+.wysiwriter-tools .wysiwriter-unchecked .wysiwriter-check .wysiwriter-reminder { visibility: visible; }
+.wysiwriter-tools b { min-width: 24px; text-align: start; }
+.wysiwriter-link { display: flex; gap: 6px; padding: 6px; border-bottom: 1px solid var(--wysiwriter-line, #dee2e6); }
+.wysiwriter-link[hidden] { display: none; }
+.wysiwriter-link input { flex: 1; min-width: 0; font: inherit; padding: 4px 8px; }
+.wysiwriter-link button { font: inherit; padding: 4px 12px; }
+.wysiwriter-text .ProseMirror { min-height: var(--wysiwriter-rows, 120px); padding: 10px 14px; outline: none; white-space: pre-wrap; white-space: break-spaces; overflow-wrap: anywhere; font-variant-ligatures: none; }
+.wysiwriter-text { position: relative; }
+.wysiwriter-text:not([data-placeholder=""])::before { content: attr(data-placeholder); position: absolute; padding: 10px 14px; color: var(--wysiwriter-muted, #6c757d); pointer-events: none; }
+.wysiwriter-tools[hidden] { display: none; }
+.wysiwriter-text .ProseMirror > :first-child { margin-top: 0; }
+.wysiwriter-text .ProseMirror > :last-child { margin-bottom: 0; }
+.wysiwriter-text .ProseMirror li > p { margin: 0; }
+.wysiwriter-text blockquote { margin: 1em 0; padding-inline-start: 12px; border-inline-start: 3px solid #ced4da; color: var(--wysiwriter-muted, #495057); }
+.wysiwriter-text code { background: var(--wysiwriter-soft, #f1f3f5); border-radius: 3px; padding: 1px 4px; }
+.wysiwriter-text .ProseMirror pre { background: var(--wysiwriter-soft, #f1f3f5); border: 0; padding: 10px; border-radius: 6px; max-height: none; }
+.wysiwriter-text pre code { padding: 0; }
+.wysiwriter-text kbd { border: 1px solid var(--wysiwriter-border, #adb5bd); border-radius: 3px; padding: 0 4px; background: none; color: inherit; font-size: .9em; }
+.wysiwriter-text sup, .wysiwriter-text sub { line-height: 0; }
+.wysiwriter-text .ProseMirror table { border-collapse: collapse; margin: 1em 0; }
+.wysiwriter-text .ProseMirror th, .wysiwriter-text .ProseMirror td { border: 1px solid var(--wysiwriter-border, #adb5bd); padding: 4px 8px; vertical-align: top; min-width: 40px; }
+.wysiwriter-text .ProseMirror th { background: var(--wysiwriter-soft, #f1f3f5); text-align: start; }
+.wysiwriter-text .ProseMirror th > p, .wysiwriter-text .ProseMirror td > p { margin: 0; }
+.wysiwriter-text .ProseMirror .selectedCell { background: var(--wysiwriter-pressed, #d6e4f7); }
+.wysiwriter-text .ProseMirror img { max-width: 100%; height: auto; }
+.wysiwriter-text .ProseMirror ul[data-type="taskList"] { list-style: none; padding-inline-start: 4px; }
+.wysiwriter-text .ProseMirror ul[data-type="taskList"] li { display: flex; gap: 8px; }
+.wysiwriter-text .ProseMirror ul[data-type="taskList"] li > div { flex: 1; }
+.wysiwriter-text .ProseMirror ul[data-type="taskList"] li p { margin: 0; }
+.wysiwriter-notice { padding: 4px 14px 6px; color: #6b4d00; background: #fff8e1; border-top: 1px solid #f0dfa8; border-radius: 0 0 var(--wysiwriter-radius, 8px) var(--wysiwriter-radius, 8px); font: 13px/1.4 var(--wysiwriter-font, -apple-system, "Segoe UI", Roboto, sans-serif); }
+.wysiwriter-notice:empty { display: none; }
+.wysiwriter-limit { padding: 4px 14px 6px; color: var(--wysiwriter-error, #b02a37); font: 13px/1.4 var(--wysiwriter-font, -apple-system, "Segoe UI", Roboto, sans-serif); }
+.wysiwriter-limit:empty { display: none; }
+.wysiwriter-note { position: absolute; inset-inline-end: 8px; bottom: 6px; background: #212529; color: #fff; border-radius: 4px; padding: 3px 10px; font: 13px/1.4 var(--wysiwriter-font, -apple-system, "Segoe UI", Roboto, sans-serif); }
+.wysiwriter-note:empty { display: none; }
+.wysiwriter-source { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+.ProseMirror-gapcursor { display: none; position: absolute; pointer-events: none; }
+.ProseMirror-separator { width: 0 !important; height: 0 !important; }

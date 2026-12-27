@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "jsx": "react-jsx", "noImplicitReturns": false, "paths": { "wysiwriter": ["../index.d.ts"] }, "types": ["react"] },
+  "include": ["../examples/*.tsx", "types.ts", "../src/style.d.ts"]
+}

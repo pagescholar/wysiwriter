@@ -1,0 +1,21 @@
+name: Something doesn't work
+description: Tell us about a problem with the editor
+labels: [bug]
+body:
+  - type: markdown
+    attributes: { value: "Issues are public, so please leave out private text. For a security problem, use [Report a vulnerability](https://github.com/pagescholar/wysiwriter/security/advisories/new) instead." }
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: "What did you do, what did you expect, and what happened instead?" }
+    validations: { required: true }
+  - type: textarea
+    id: text
+    attributes: { label: Text that shows the problem, description: "The smallest piece of HTML or Markdown, if a certain text causes it", render: text }
+  - type: input
+    id: version
+    attributes: { label: WYSIwriter version }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and device, placeholder: Firefox 146 on Windows 11 }
+    validations: { required: true }

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://wysiwriter.com/docs
+    about: How to set up the editor, change its look, and write a plugin

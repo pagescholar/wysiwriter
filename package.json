@@ -1,0 +1,50 @@
+{
+  "name": "wysiwriter",
+  "version": "0.2.0",
+  "description": "A WYSIWYG and Markdown editor for the forms on your website. A plugin checks spelling and grammar.",
+  "keywords": ["wysiwyg", "editor", "react", "vue", "markdown", "rich-text-editor", "textarea", "html", "forms"],
+  "license": "MIT",
+  "author": "JSpell (https://www.jspell.com/)",
+  "homepage": "https://wysiwriter.com/",
+  "repository": { "type": "git", "url": "git+https://github.com/pagescholar/wysiwriter.git" },
+  "bugs": "https://github.com/pagescholar/wysiwriter/issues",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./index.d.ts",
+  "unpkg": "./dist/wysiwriter.js",
+  "jsdelivr": "./dist/wysiwriter.js",
+  "style": "./dist/wysiwriter.css",
+  "sideEffects": true,
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./dist/index.js" },
+    "./wysiwriter.js": "./dist/wysiwriter.js",
+    "./wysiwriter.css": "./dist/wysiwriter.css",
+    "./examples/*": "./examples/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "examples", "index.d.ts", "CHANGELOG.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc && tsc -p test",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.mjs",
+    "start": "npm run build && node test/serve.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-code-block": "3.35.3",
+    "@tiptap/extension-heading": "3.35.3",
+    "@tiptap/extension-image": "3.35.3",
+    "@tiptap/extension-link": "3.35.3",
+    "@tiptap/extension-list": "3.35.3",
+    "@tiptap/extension-paragraph": "3.35.3",
+    "@tiptap/extension-table": "3.35.3",
+    "@tiptap/markdown": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,14 @@
+name: Suggest a feature
+description: Tell us what would make WYSIwriter more useful to you
+labels: [feature]
+body:
+  - type: textarea
+    id: need
+    attributes: { label: What are you trying to do?, description: "Tell us about your website and the people who write on it" }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would you like WYSIwriter to do? }
+  - type: checkboxes
+    id: help
+    attributes: { label: Would you like to help?, options: [{ label: I would like to work on this }] }

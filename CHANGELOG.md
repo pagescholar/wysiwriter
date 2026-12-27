@@ -1,0 +1,28 @@
+# Changelog
+
+This project uses [semantic versioning](https://semver.org/). Before version 1.0, a new middle number (0.2 to 0.3) can include changes you need to make in your own code. We list those first.
+
+## 0.2.0 (not released yet)
+
+### Changed
+
+- The files for your website are now in the `dist` folder of the package: `dist/wysiwriter.js` and `dist/wysiwriter-licenses.txt`. `import 'wysiwriter'` works the way it did.
+- The examples have only the editor. Add the spelling and grammar plugin if you want it.
+
+### Added
+
+- Underline, superscript, subscript, alignment, `<kbd>` and `<mark>` are kept. In 0.1.0 they were removed when someone edited the text.
+- Toolbar buttons: `underline`, `superscript`, `subscript`, `left`, `center` and `right`. They aren't in the toolbar unless you add them.
+- Footnotes and front matter are kept in Markdown.
+- `maxlength`: a message shows when the text is too long, and the form isn't sent until it's shorter. The formatting counts, because it's part of the text you save.
+- `required` and the textarea's `aria-` settings, such as `aria-describedby` and `aria-invalid`, now reach screen readers.
+- `wysiwriter.css`, for pages with a Content-Security-Policy that doesn't allow inline styles. The editor also has its styles there without this file.
+- A React example in TypeScript, and types for `writer.plugins` and `lent`.
+
+### Fixed
+
+- Screen readers found two text boxes, the editor and the textarea behind it. Now they find one.
+
+## 0.1.0 (2026-12-27)
+
+The first version.
