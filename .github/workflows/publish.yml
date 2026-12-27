@@ -20,4 +20,5 @@ jobs:
         env: { TAG: '${{ github.event.release.tag_name }}' }
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npm publish --access public
+      # Waits on npm until one of us approves it there with two-factor. Needs a newer npm than Node brings
+      - run: npx --yes npm@12.2.3 stage publish --access public
