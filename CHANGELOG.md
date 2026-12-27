@@ -2,7 +2,7 @@
 
 This project uses [semantic versioning](https://semver.org/). Before version 1.0, a new middle number (0.2 to 0.3) can include changes you need to make in your own code. We list those first.
 
-## 0.2.0 (not released yet)
+## 0.2.0 (2026-12-27)
 
 ### Changed
 
