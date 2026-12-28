@@ -2,6 +2,7 @@ name: Test
 on:
   push: { branches: [main] }
   pull_request:
+  schedule: [{ cron: '0 12 * * 1' }] # Mondays
 permissions:
   contents: read
 jobs:
@@ -13,4 +14,15 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
+      - run: npm test
+  # What someone who installs today gets: Tiptap as we fixed it, the packages under it as new as they may be
+  newest:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: rm package-lock.json && npm install --ignore-scripts
       - run: npm test

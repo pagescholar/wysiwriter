@@ -1,4 +1,5 @@
 /** WysiWriter: a small rich text and Markdown editor that takes a textarea's place. Docs: https://wysiwriter.com/docs */
+import type { Editor } from '@tiptap/core';
 export type Format = 'html' | 'markdown';
 export interface Options {
   /** What the textarea's value is, read and written. 'html' when left out */
@@ -40,8 +41,8 @@ export interface Instance {
   destroy(): void;
   /** What each plugin offers, by its name */
   readonly plugins: Plugins;
-  /** The Tiptap editor inside. To have its types, install `@tiptap/core` and write `writer.editor as Editor` */
-  editor: any;
+  /** The Tiptap editor inside, for anything else */
+  editor: Editor;
 }
 /** A plugin's own types can add what it offers here: `declare module 'wysiwriter' { interface Plugins { mine?: Mine } }` */
 export interface Plugins { [name: string]: unknown }

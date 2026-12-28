@@ -2,6 +2,18 @@
 
 This project uses [semantic versioning](https://semver.org/). Before version 1.0, a new middle number (0.2 to 0.3) can include changes you need to make in your own code. We list those first.
 
+## 0.3.0 (2026-12-27)
+
+### Changed
+
+- Tiptap is now a normal dependency, not a copy inside our file. `npm audit` and other tools can see it, and your build tool can share it with the rest of your project. `import 'wysiwriter'` works the way it did.
+- `dist/index.js` has only our own code, and it isn't minified, so you can read it.
+- `wysiwriter.js`, the single file for pages without a build tool, isn't in the npm package anymore. Download it from [the releases on GitHub](https://github.com/pagescholar/wysiwriter/releases/latest).
+
+### Added
+
+- Types for `writer.editor`, the Tiptap editor inside.
+
 ## 0.2.0 (2026-12-27)
 
 ### Changed

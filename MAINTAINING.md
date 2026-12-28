@@ -19,7 +19,7 @@ How we look after this project. It's public so that contributors know what to ex
 
 ## Dependencies
 
-Tiptap has an exact version in `package.json`, because its code goes into ours. Update it on purpose, on its own, and look closely at the Markdown and unsafe text tests.
+Tiptap has an exact version in `package.json`, because its packages need to match each other and we rely on how it reads HTML and Markdown. Update all of its packages together, on their own, and look closely at the Markdown and unsafe text tests. If Tiptap releases a security fix, update it right away, because websites get it through us.
 
 ## Versions
 
@@ -28,7 +28,7 @@ Before 1.0, a fix is a new last number (0.2.0 to 0.2.1), and everything else is 
 ## Releasing
 
 1. In a pull request, change the version in `package.json` with `npm version <number> --no-git-tag-version`, and put the date in `CHANGELOG.md`.
-2. Merge it. On GitHub, create a release with the tag `v` and the number, such as `v0.2.0`, and paste the notes from the changelog.
+2. Merge it. On GitHub, create a release with the tag `v` and the number, such as `v0.2.0`, paste the notes from the changelog, and attach the three files that `npm run build` puts in `script`.
 3. The `Publish` workflow tests that tag and sends it to npm. It uses npm's trusted publishing, so there is no token to keep or lose, and npm shows which commit the package was built from.
 4. The new version waits on npmjs.com, under Staged Packages. Look through its files, then approve it with two-factor sign-in. Nobody can install it before that.
 

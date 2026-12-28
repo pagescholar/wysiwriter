@@ -4,7 +4,13 @@
 
 WYSIwriter is a WYSIWYG and Markdown editor for the forms on your website, by [JSpell](https://www.jspell.com/). It replaces a textarea with an editor and saves the text back to the same textarea as HTML or Markdown, so your form works the way it does now.
 
-You can [try it at wysiwriter.com](https://wysiwriter.com/) or read [the documentation](https://wysiwriter.com/docs). This is a preview, and some of the names may change before version 1.0.
+You can [try it at wysiwriter.com](https://wysiwriter.com/) or read [the documentation](https://wysiwriter.com/docs).
+
+## What makes it different?
+
+WYSIwriter is a finished editor for the forms you already have. Add it to a textarea, and your visitors get a toolbar while your form keeps working the way it does now.
+
+You can also add our plugin, [`wysiwriter-grammar`](https://www.npmjs.com/package/wysiwriter-grammar), to check spelling and grammar right inside the editor. No AI.
 
 ## How do I install it?
 
@@ -19,7 +25,7 @@ const writer = replace('#comment', { format: 'markdown' });
 writer.on('change', () => console.log(writer.getMarkdown()));
 ```
 
-If you don't use a build tool, copy `dist/wysiwriter.js` from this package to your website and include it in your page:
+If you don't use a build tool, download `wysiwriter.js` from [the latest release](https://github.com/pagescholar/wysiwriter/releases/latest), copy it to your website, and include it in your page:
 
 ```html
 <textarea name="comment" data-wysiwriter data-wysiwriter-format="markdown"></textarea>
@@ -99,4 +105,4 @@ Yes to both. [CONTRIBUTING.md](https://github.com/pagescholar/wysiwriter/blob/ma
 
 ## License
 
-WYSIwriter has an [MIT license](https://github.com/pagescholar/wysiwriter/blob/main/LICENSE). It is built with [Tiptap](https://tiptap.dev/) and ProseMirror, and their licenses are in `dist/wysiwriter-licenses.txt`.
+WYSIwriter has an [MIT license](https://github.com/pagescholar/wysiwriter/blob/main/LICENSE). It is built with [Tiptap](https://tiptap.dev/) and ProseMirror, and `npm install` brings them with it. The single file `wysiwriter.js` has them inside, and their licenses are in `wysiwriter-licenses.txt` next to it.
