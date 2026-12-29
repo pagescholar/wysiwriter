@@ -1,6 +1,6 @@
 {
   "name": "wysiwriter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A WYSIWYG and Markdown editor for the forms on your website. A plugin checks spelling and grammar.",
   "keywords": [
     "wysiwyg",
