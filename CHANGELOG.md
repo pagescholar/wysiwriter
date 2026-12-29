@@ -2,6 +2,12 @@
 
 This project uses [semantic versioning](https://semver.org/). Before version 1.0, a new middle number (0.2 to 0.3) can include changes you need to make in your own code. We list those first.
 
+## 0.3.1 (2026-12-29)
+
+### Fixed
+
+- Typing lagged in long texts: about a third of a second for each key at 50,000 words, and two thirds at 100,000, because the browser laid out the hidden textarea's whole text again at every key. Now a key takes about as long as in a plain text box (18 ms at 100,000 words in Chrome). `required` works as before. Safari before version 18 doesn't have the CSS property this uses, so long texts there are as before.
+
 ## 0.3.0 (2026-12-27)
 
 ### Changed
