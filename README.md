@@ -105,4 +105,4 @@ Yes to both. [CONTRIBUTING.md](https://github.com/pagescholar/wysiwriter/blob/ma
 
 ## License
 
-WYSIwriter has an [MIT license](https://github.com/pagescholar/wysiwriter/blob/main/LICENSE). It is built with [Tiptap](https://tiptap.dev/) and ProseMirror, and `npm install` brings them with it. The single file `wysiwriter.js` has them inside, and their licenses are in `wysiwriter-licenses.txt` next to it.
+WYSIwriter has an [MIT license](https://github.com/pagescholar/wysiwriter/blob/main/LICENSE). It is built with Tiptap and ProseMirror, and `npm install` brings them with it. The single file `wysiwriter.js` has them inside, and their licenses are in `wysiwriter-licenses.txt` next to it.
